@@ -105,7 +105,7 @@ jobs:
     # so a build producing a single PDF variant releases correctly instead of
     # failing the flatten step with "No PDFs found to release."
     # yamllint disable-line rule:line-length
-    uses: stklug84/github-workflows/.github/workflows/latex-build-cv.yml@e099d4771b62e7814a0206424b176b91a1747ecc  # v4.1.0
+    uses: stklug84/github-workflows/.github/workflows/latex-build-cv.yml@b5573d6dbca2f556219f3e4f04f664b82ad1a007  # v4.2.0
     with:
       # Render the full variant tree before building, straight from the
       # build matrix (defaults: templates/, data/).
