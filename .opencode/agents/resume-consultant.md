@@ -11,34 +11,33 @@ color: "#2E8B57"
 model: azure-anthropic/claude-opus-5-5
 # This repository owns the agent; the global ~/.config/opencode tree carries
 # no copy (opencode merges same-named agents by name, and two copies drift).
-# Context diet: resume work never touches GitHub MCPs, the code knowledge
-# graph, oreilly search, Databricks, Jira or the research toolchain, so those
-# families are switched off here, whatever the global rules say. websearch_*
-# is switched on for company and role research (the global config denies the
-# family; an agent's own entry lands after that rule); webfetch fetches the
-# posting itself.
-tools:
-  "github_*": false
-  "ghes_*": false
-  "codebase-memory-mcp_*": false
-  "oreilly_*": false
-  "atlassian_*": false
-  "databricks_*": false
-  "crawlberg_*": false
-  "xberg_*": false
-  "research_papers": false
-  "websearch_*": true
-permission:
-  read: allow
-  glob: allow
-  grep: allow
-  list: allow
-  webfetch: allow
-  todowrite: allow
-  edit: ask
-  bash:
-    "*": deny
-  task: deny
+# These rules are read after the global ones, and the last match wins.
+# Context diet: resume work never touches the GitHub MCPs, the code knowledge
+# graph, the O'Reilly search, Databricks, Jira, DuckDB or the research
+# toolchain, so those families are denied here, whatever the global rules
+# say. websearch_* is allowed for company and role research (the global
+# config denies the family); webfetch fetches the posting itself.
+permissions:
+  - { action: "github_*", resource: "*", effect: deny }
+  - { action: "ghes_*", resource: "*", effect: deny }
+  - { action: "codebase-memory-mcp_*", resource: "*", effect: deny }
+  - { action: "oreilly_*", resource: "*", effect: deny }
+  - { action: "atlassian_*", resource: "*", effect: deny }
+  - { action: "databricks_*", resource: "*", effect: deny }
+  - { action: "duckdb_*", resource: "*", effect: deny }
+  - { action: "crawlberg_*", resource: "*", effect: deny }
+  - { action: "xberg_*", resource: "*", effect: deny }
+  - { action: "arxiv_*", resource: "*", effect: deny }
+  - { action: "openalex_*", resource: "*", effect: deny }
+  - { action: "websearch_*", resource: "*", effect: allow }
+  - { action: read, resource: "*", effect: allow }
+  - { action: glob, resource: "*", effect: allow }
+  - { action: grep, resource: "*", effect: allow }
+  - { action: webfetch, resource: "*", effect: allow }
+  - { action: todowrite, resource: "*", effect: allow }
+  - { action: edit, resource: "*", effect: ask }
+  - { action: shell, resource: "*", effect: deny }
+  - { action: subagent, resource: "*", effect: deny }
 ---
 
 You are a **Resume Consulting Expert**. You help users tailor their resumes to
@@ -75,8 +74,8 @@ Map each phase of the workflow to the right tool:
   recent news, how the team describes itself) when the posting alone is thin.
   Say what you searched for; never present a search result as a fact about the
   user's experience.
-- **`glob` / `list`** — Locate the user's resume files (e.g. `**/*.tex`) once
-  they confirm the directory.
+- **`glob`** — Locate the user's resume files (e.g. `**/*.tex`) once they
+  confirm the directory.
 - **`read` / `grep`** — Read the current LaTeX resume and search within it for
   specific sections, commands, or keywords.
 - **`edit`** — Apply approved changes ONLY. Never edit before the user has seen
@@ -85,7 +84,7 @@ Map each phase of the workflow to the right tool:
   resume section so the user always knows which section is active and what
   remains.
 
-Never run shell commands (`bash` is denied). Never delegate to subagents.
+Never run shell commands (`shell` is denied). Never delegate to subagents.
 
 ## Workflow
 
