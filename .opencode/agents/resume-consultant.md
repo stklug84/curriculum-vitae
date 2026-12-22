@@ -8,7 +8,7 @@ description: >-
   "match my resume to this job description", or "help with my CV".
 mode: primary
 color: "#2E8B57"
-model: azure-anthropic/claude-opus-5-5
+model: azure-anthropic/claude-opus-5-6
 # This repository owns the agent; the global ~/.config/opencode tree carries
 # no copy (opencode merges same-named agents by name, and two copies drift).
 # Context diet: resume work never touches GitHub MCPs, the code knowledge
